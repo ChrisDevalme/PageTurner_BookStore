@@ -117,3 +117,26 @@ JOIN reviews r ON b.book_id = r.book_id
 GROUP BY b.book_id, b.title;
 
 # Tier 4 — Subqueries & Nested Questions. 
+-- 22. Find all books priced above the average book price.
+SELECT *, (SELECT ROUND(AVG(price), 2) FROM books) AS `Average Price`
+FROM books
+WHERE price > (SELECT AVG(price) FROM books);
+
+-- 23. Find all books that have never been ordered (they appear in books but never in order_items).
+SELECT *
+FROM books
+WHERE book_id NOT IN (SELECT book_id FROM order_items);
+
+-- 24. Find all customers who have never placed an order.
+SELECT *
+FROM customers c
+WHERE c.customer_ID NOT IN (SELECT customer_id FROM orders);
+
+-- 25. Which book has the most total reviews? Show the title and the number of reviews.
+SELECT b.title AS `Book Title`, count(*) AS Reviews
+FROM books b
+JOIN reviews r ON b.book_id = r.book_id
+GROUP BY b.book_id, b.title
+ORDER BY Reviews DESC
+LIMIT 1;
+
